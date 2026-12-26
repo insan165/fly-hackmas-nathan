@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nathan, Cupang Sweater Agent</title>
+<style>
+body{margin:0;font-family:Comic Sans MS,Chalkboard SE,cursive;background:repeating-linear-gradient(45deg,#7a0c0c 0 40px,#0c5a2a 40px 80px);color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:24px}
+.card{background:#fff8dc;color:#222;border:6px dashed #ff1493;border-radius:24px;padding:20px;margin:16px 0;box-shadow:8px 8px 0 #ffd700}
+h1{font-size:42px;text-shadow:3px 3px #ff1493,-2px -2px #00ced1;margin:8px 0}
+.fish{font-size:84px;filter:drop-shadow(4px 4px #000)}
+.sweater{font-size:28px;letter-spacing:6px}
+button{background:#ff1493;color:#fff;border:3px solid #ffd700;border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
+input{font:inherit;padding:10px;border-radius:12px;border:3px solid #0c5a2a;width:65%}
+li{margin:8px 0}.tag{background:#0c5a2a;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+#reply{white-space:pre-wrap;background:#222;color:#7CFC00;border-radius:12px;padding:14px;min-height:60px}
+</style></head><body><div class="wrap">
+<div class="card"><div class="fish">🐠🕶️</div>
+<h1>Nathan, Cupang Sweater Agent</h1>
+<div class="sweater">🧶🎄⭐🦌🔔🎁🧦❄️🧶</div>
+<p>A personal agent in the ugliest Christmas sweater on the internet. He tracks free bounties, GTD mints and daily check-ins — free only, honest scoreboard, no paid mint price ever. Built for Fly.io Hack-mas, runs on a Sprite, calls out through a Sprites connector so keys never enter the Sprite.</p>
+<p id="score"></p></div>
+<div class="card"><h2>Ask Nathan</h2>
+<input id="q" placeholder="what's next? / GTD score / free tasks"><button onclick="ask()">Gas 😎</button>
+<p id="reply">Nathan here 😎</p></div>
+<div class="card"><h2>Garapan board (by deadline)</h2><ul id="tasks"></ul></div>
+<div class="card"><h2>Add a free task</h2>
+<input id="t" placeholder="Title"><input id="d" type="datetime-local" style="width:auto">
+<button onclick="add()">Add</button><p id="conn"></p></div>
+</div><script>
+async function load(){const s=await(await fetch('/api/state')).json();
+score.textContent=s.score.line;
+tasks.innerHTML=s.tasks.map(t=>`<li><b>${t.title}</b> <span class="tag">${t.status}</span><br>${new Date(t.deadline).toLocaleString()} — ${t.note}</li>`).join('');}
+async function ask(){const r=await(await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:q.value})})).json();reply.textContent=r.reply;}
+async function add(){const r=await(await fetch('/api/tasks',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:t.value,deadline:new Date(d.value).toISOString()})})).json();
+conn.textContent='Connector: '+r.connector.mode+(r.connector.note?' — '+r.connector.note:'');load();}
+load();
+</script></body></html>
