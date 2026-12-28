@@ -24,7 +24,9 @@ Nathan, Cupang Sweater Agent is a personal agent — a betta fish in sunglasses 
 ## Share post draft (Reddit/Bluesky)
 Built my Hack-mas agent on a Fly Sprite: Nathan, a betta fish in sunglasses and the ugliest sweater I could code, tracking my free bounty/GTD deadlines with an honest $0 scoreboard. Zero deps, no paid LLM, tasks mirror out through a Sprites connector so keys stay off the Sprite. @flydotio [demo link] [code link]
 
-## Verified locally 26 Dec 2026
+## Verified locally 26 Dec 2026, re-verified 28 Dec 2026 11:06 WIB
 - `npm test` 5/5 pass (deadline sort, GTD scoreboard, answers, connector fallback + gateway call).
-- Server smoke: /health ok, /api/state, /api/ask "whats next" answers ANKOU first.
-- Not yet verified: live Sprite, real connector name/gateway, public repo, demo recording — all need Putra's Fly account.
+- Server smoke 28 Dec: /health ok, /api/state ok, /api/ask "whats next" answers Sharpe first (past tasks filtered), /api/connector = local-fallback (no gateway configured).
+- Seed board refreshed 28 Dec: ANKOU sold out/not eligible, Lagoon final $0, BlockBond GTD place 422.
+- Sprite CLI re-checked 28 Dec non-interactively: `sprite org list` = "No authentication found. Run 'sprite login' first."; `sprite list` = "no organizations configured". Login is still the blocker — it needs interactive browser approval, no payment.
+- Not yet verified: live Sprite, real connector name/gateway, demo recording — all need the `sprite login` approval first. Public repo is done (above).

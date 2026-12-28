@@ -2,12 +2,12 @@
 // No paid LLM needed. Runs anywhere Node 18+ runs, including a Fly Sprite.
 
 export const seedTasks = [
-  { id: "ankou", title: "ANKOU free mint (GTD pending)", kind: "mint", deadline: "2026-12-26T21:00:00+07:00", status: "pending", free: true, note: "Preview price 0 + small gas, sign yourself" },
-  { id: "botarena", title: "BotArena make.fun $28 winner-take-all", kind: "bounty", deadline: "2026-12-28T07:00:00+07:00", status: "submitted", free: true, note: "Round cutoff 26 Dec 08:41 WIB" },
-  { id: "openworld", title: "Nathan's Lagoon open-world $175 / 50 places", kind: "bounty", deadline: "2026-12-27T07:00:00+07:00", status: "submitted", free: true, note: "Round 1 of 4" },
-  { id: "sharpe", title: "Sharpe desk $250 — retry submit (queue_full)", kind: "bounty", deadline: "2026-12-31T19:00:00+07:00", status: "todo", free: true, note: "Do not hammer the queue" },
-  { id: "seasons", title: "Seasons daily check-in 1 $SEAS", kind: "checkin", deadline: "2026-12-31T23:59:00+01:00", status: "daily", free: true, note: "Double on 31 Dec" },
-  { id: "blockbond", title: "BlockBond GTD place 433 free mint", kind: "mint", deadline: "2027-01-01T23:00:00+07:00", status: "gtd", free: true, note: "Keep card post live" },
+  { id: "ankou", title: "ANKOU free mint (sold out 27 Dec, not GTD-eligible)", kind: "mint", deadline: "2026-12-26T21:00:00+07:00", status: "done", free: true, note: "Closed, no mint" },
+  { id: "botarena", title: "BotArena make.fun $28 winner-take-all (final: $0, rank 675/3551)", kind: "bounty", deadline: "2026-12-28T07:00:00+07:00", status: "done", free: true, note: "Honest scoreboard: no prize" },
+  { id: "openworld", title: "Nathan's Lagoon open-world (final: $0, outside top 200)", kind: "bounty", deadline: "2026-12-27T07:00:00+07:00", status: "done", free: true, note: "Honest scoreboard: no prize" },
+  { id: "sharpe", title: "Sharpe desk $250 — submitted free, 2x rejected, 0 points", kind: "bounty", deadline: "2026-12-31T19:00:00+07:00", status: "done", free: true, note: "Stop retrying the same axis; allowance shrinks" },
+  { id: "seasons", title: "Seasons daily check-in (not eligible, skipped 28 Dec)", kind: "checkin", deadline: "2026-12-31T23:59:00+01:00", status: "done", free: true, note: "Reminder disabled" },
+  { id: "blockbond", title: "BlockBond GTD place 422 free mint", kind: "mint", deadline: "2027-01-01T23:00:00+07:00", status: "gtd", free: true, note: "Keep card post live" },
   { id: "hoodtarded", title: "Hoodtarded GTD free mint", kind: "mint", deadline: "2027-01-09T21:00:00+07:00", status: "gtd", free: true, note: "Gas only" },
   { id: "fly", title: "Fly Hack-mas submit", kind: "hackathon", deadline: "2027-01-02T15:00:00+07:00", status: "building", free: true, note: "Code + demo + description" },
 ];
