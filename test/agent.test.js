@@ -22,7 +22,8 @@ test("connector falls back locally without gateway", async () => {
 });
 test("connector calls gateway with key off-sprite", async () => {
   let seen = "";
-  const fake = async (url) => { seen = url; return { ok: true, status: 200, json: async () => ({ pong: 1 }) }; };
-  const r = await connectorCall("ping", {}, { SPRITES_GATEWAY_URL: "http://sprite.internal/v1/gateway", CONNECTOR_NAME: "box" }, fake);
-  assert.equal(r.mode, "sprites-connector"); assert.match(seen, /gateway\/box\/ping/);
+  const fake = async (url) => { seen = url; return { ok: true, status: 200, json: async () => ({ login: "insan165" }) }; };
+  const r = await connectorCall("ping", {}, { SPRITES_GATEWAY_URL: "http://sprite.internal/v1/gateway/github/abc", CONNECTOR_NAME: "github" }, fake);
+  assert.equal(r.mode, "sprites-connector"); assert.equal(r.login, "insan165");
+  assert.match(seen, /gateway\/github\/abc\/user/);
 });

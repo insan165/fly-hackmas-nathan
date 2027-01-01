@@ -9,10 +9,10 @@ Nathan, Cupang Sweater Agent is a personal agent — a betta fish in sunglasses 
 - ✅ Fly.io account created free (majid73715@gmail.com, org majid-insan-putra, $1 welcome credit, no card).
 - ✅ Public code repo: https://github.com/insan165/fly-hackmas-nathan
 - ✅ Sprite CLI installed locally (`~/.local/bin/sprite`).
-- ⏳ Sprite CLI login: approval timed out 26 Dec; needs Putra/parent-browser approval of the `sprite login` URL while the command waits. Do not retry until approved.
-- ⏳ Then: `sprite create nathan-cupang --skip-console`, clone repo in Sprite, run `node server.js` on port 8080 as service, `sprite url update --auth public`.
-- ⏳ Attach ONE Sprites connector in dashboard; set `SPRITES_GATEWAY_URL` + `CONNECTOR_NAME`; verify `GET /api/connector`.
-- ⏳ Record 30–60s demo (script below), share Reddit/Bluesky tagging @flydotio, submit code + demo + description before 2 Jan 2027 15:00 WIB. No payment at any step.
+- ✅ Sprite CLI login sukses 1 Jan 2027 (majid73715@gmail.com, org majid-insan-putra).
+- ✅ Sprite `nathan-cupang` created 1 Jan 2027, repo cloned to `~/app` in Sprite, `npm test` 5/5 in Sprite, service `http` registered (port 8080, restart always, `node server.js`), URL public: https://nathan-cupang-calrb.sprites.app — verified `/` 200, `/health` ok, `/api/ask` GTD score answers.
+- ⏳ Attach ONE Sprites connector in dashboard (GitHub OAuth suggested: https://fly.io/dashboard/majid-insan-putra/sprites/connectors/new?type=github&sprite=nathan-cupang ), grant access to sprite nathan-cupang; then set `SPRITES_GATEWAY_URL` + `CONNECTOR_NAME` in service env; verify `GET /api/connector`. As of 1 Jan 2027 ~07:55 WIB `sprite-env connectors list` shows connections: [].
+- ⏳ Record 30–60s demo (script below), share Reddit/Bluesky tagging @flydotio (NOT X), submit code + demo + description via form linked at https://fly.io/hackmas/ before 2 Jan 2027 15:00 WIB. No payment at any step.
 
 ## Demo script (45s)
 1. (0–5s) Sweater UI full screen: "This is Nathan. The sweater is the point."

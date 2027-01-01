@@ -35,20 +35,30 @@ export function scoreboard(tasks) {
     line: `GTD secured: ${gtd} · Submitted: ${submitted} · Free tasks tracked: ${free}/${tasks.length} · Dollars won so far: $0 (honest scoreboard)` };
 }
 
-// Sprites connector: the key stays outside the Sprite, calls go through the gateway.
-// Configure on the Sprite: SPRITES_GATEWAY_URL (default http://sprite.internal/v1/gateway)
-// and CONNECTOR_NAME (the connector attached in the Sprites dashboard, e.g. a partner connector).
-// Without a gateway (local demo), Nathan falls back to local-only mode and says so.
+// Sprites connector: the GitHub token stays outside the Sprite; calls go through
+// the gateway base URL from `sprite-env connectors list`
+// (SPRITES_GATEWAY_URL=http://sprite.internal/v1/gateway/github/<connection-id>,
+// CONNECTOR_NAME=github). "ping" reads the authenticated GitHub user; "tasks"
+// mirrors a task out as a GitHub issue. Without a gateway (local demo), Nathan
+// falls back to local-only mode and says so.
 export async function connectorCall(path, body, env = process.env, fetchFn = fetch) {
-  const base = env.SPRITES_GATEWAY_URL;
+  const base = (env.SPRITES_GATEWAY_URL || "").replace(/\/$/, "");
   const name = env.CONNECTOR_NAME;
   if (!base || !name) return { mode: "local-fallback", ok: false,
     note: "No Sprites connector configured yet — set SPRITES_GATEWAY_URL + CONNECTOR_NAME on the Sprite." };
-  const res = await fetchFn(`${base.replace(/\/$/, "")}/${name}/${path.replace(/^\//, "")}`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body ?? {}),
-  });
-  return { mode: "sprites-connector", ok: res.ok, status: res.status,
-    data: await res.json().catch(() => null) };
+  let res;
+  if (path === "tasks") {
+    res = await fetchFn(`${base}/repos/insan165/fly-hackmas-nathan/issues`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ title: `[Nathan task] ${body?.title || "task"}`,
+        body: `Deadline: ${body?.deadline || "-"}\nFree only: ${body?.free !== false}\nMirrored by Nathan, Cupang Sweater Agent, through the Sprites GitHub connector (token off-Sprite).` }),
+    });
+  } else {
+    res = await fetchFn(`${base}/user`, { headers: { accept: "application/json" } });
+  }
+  const data = await res.json().catch(() => null);
+  return { mode: "sprites-connector", connector: name, ok: res.ok, status: res.status,
+    login: data?.login, issue: data?.html_url, data: path === "tasks" ? undefined : data };
 }
 
 export function answer(message, tasks, now = new Date()) {
